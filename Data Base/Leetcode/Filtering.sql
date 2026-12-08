@@ -22,3 +22,5 @@ WHERE description<>'boring' AND id%2=1
 ORDER BY rating DESC;
 
 -- Leetcode problem 1683
+SELECT * FROM Tweets
+WHERE CHAR_LENGTH(content)>15;
