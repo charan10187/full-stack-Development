@@ -1,8 +1,8 @@
--- Leetcode Problem #595  Big Countries
+-- Leetcode Series Day1
 
 USE Leetcode;
 
--- Leetcode problem 595
+-- Leetcode Problem #595  Big Countries
 SELECT name, population, area
 FROM world
 WHERE area>=3000000 OR population>=25000000;
@@ -12,3 +12,8 @@ WHERE area>=3000000 OR population>=25000000;
 SELECT product_id FROM Products
 WHERE low_fats=recyclable AND low_fats!='N'
 
+-- Leetcode problem 584
+SELECT * FROM Customer
+WHERE referee_id<>2 OR referee_id IS NULL;
+
+-- Leetcode problem 620
