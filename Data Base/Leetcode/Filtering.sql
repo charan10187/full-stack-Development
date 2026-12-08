@@ -17,3 +17,8 @@ SELECT * FROM Customer
 WHERE referee_id<>2 OR referee_id IS NULL;
 
 -- Leetcode problem 620
+SELECT * FROM Cinema
+WHERE description<>'boring' AND id%2=1
+ORDER BY rating DESC;
+
+-- Leetcode problem 1683
