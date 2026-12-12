@@ -9,3 +9,8 @@ ON cu.id=o.customerid
 WHERE o.customerid IS NULL;
 
 -- LeetCode 181, Employees Earning More Than Their Managers
+UPDATE Employees SET salary = 100000 WHERE id = 2;
+SELECT m.name FROM Employees AS e
+JOIN Employees m
+ON e.id=m.manager_id
+WHERE e.salary<m.salary;
