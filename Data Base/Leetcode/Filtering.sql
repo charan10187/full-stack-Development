@@ -24,3 +24,9 @@ ORDER BY rating DESC;
 -- Leetcode problem 1683
 SELECT * FROM Tweets
 WHERE CHAR_LENGTH(content)>15;
+
+-- leetcode problem 1148
+SELECT  DISTINCT author_id as id FROM views
+WHERE author_id=viewer_id
+ORDER BY id ASC;
+
