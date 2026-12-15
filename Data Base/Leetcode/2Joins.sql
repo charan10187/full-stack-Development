@@ -21,3 +21,8 @@ JOIN Weather AS yesterday
 ON DATEDIFF(Today.recordDate,yesterday.recordDate)=1
 WHERE today.temperature>yesterday.temperature;
 
+
+-- (175 and 1581 come later)
+
+
+
