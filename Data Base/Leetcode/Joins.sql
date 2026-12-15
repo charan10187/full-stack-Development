@@ -14,3 +14,10 @@ SELECT m.name FROM Employees AS e
 JOIN Employees m
 ON e.id=m.manager_id
 WHERE e.salary<m.salary;
+
+-- Leetcode 197, Rising Temperature
+SELECT Today.id FROM Weather AS Today
+JOIN Weather AS yesterday
+ON DATEDIFF(Today.recordDate,yesterday.recordDate)=1
+WHERE today.temperature>yesterday.temperature;
+
