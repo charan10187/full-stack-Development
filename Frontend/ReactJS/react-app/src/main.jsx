@@ -1,11 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './Day6/main.jsx'
+// components
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+import React from "react";
+import ReactDom from "react-dom/client"
+import App from "./App"
 
+ReactDom.createRoot(document.getElementById('root')).render(<App/>)
+export class Function {
+    render() {
+        return (
+            <h1>this is function</h1>
+        );
+    }
+}

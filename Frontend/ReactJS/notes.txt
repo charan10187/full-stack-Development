@@ -26,7 +26,11 @@ callback: the functionwe are passing as a argument that we call it as an argumen
         let cal = (a,b,operators)=>operators(a,b)
         let add = (a)
 
+to cerate a react app
 
+npm create vite@file_name
+
+npm create vite@latest
 
 ====================  JSX  ======================= 
 JSX stands for javascript XML which is a extension of js 
@@ -90,4 +94,15 @@ class identifier extends react.component{
         )
     }
 }
+Export default identifier;  // mandatory
+identifier means method/function name
+
+1. Arrow Function
+
+let identifier =()=>{
+    return (
+        // code execution
+    )
+}
 Export default identifier;
+
