@@ -22,8 +22,10 @@ LEFT JOIN project
 ON employee.employee_id=project.employee_id;
 
 
--- Leetcode 10175 Project Employees I
+-- Leetcode 1075 Project Employees I
 SELECT p.project_id, ROUND(AVG(e.experience_years),2) FROM employee AS e
 LEFT JOIN project AS p
 ON e.employee_id=p.employee_id
 GROUP BY p.project_id;
+
+-- Leetcode 1251 Average Selling Price
