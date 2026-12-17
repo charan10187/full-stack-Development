@@ -175,3 +175,22 @@ UNION ALL SELECT 'Customers', COUNT(*) FROM Customers
 UNION ALL SELECT 'Orders', COUNT(*) FROM Orders
 UNION ALL SELECT 'Weather', COUNT(*) FROM Weather
 UNION ALL SELECT 'Person', COUNT(*) FROM Person;
+
+USE Leetcode;
+
+CREATE TABLE Project (
+  project_id  INT,
+  employee_id INT
+);
+INSERT INTO Project VALUES (1, 1), (1, 2), (1, 3), (2, 1), (2, 4);
+
+CREATE TABLE Employee (
+  employee_id      INT PRIMARY KEY,
+  name             VARCHAR(50),
+  experience_years INT
+);
+INSERT INTO Employee VALUES
+(1, 'Khaled', 3),
+(2, 'Ali', 2),
+(3, 'John', 1),
+(4, 'Doe', 2);

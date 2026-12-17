@@ -4,3 +4,26 @@ use Leetcode;
 SELECT email FROM Person
 GROUP BY email
 HAVING count(email)>1;
+
+
+-- Practice 
+SELECT * FROM departments AS d
+LEFT JOIN employees AS e
+ON e.dept_id=d.id;
+
+SELECT d.dept_name, COUNT(e.id) FROM departments AS d
+LEFT JOIN employees AS e
+ON e.dept_id=d.id
+GROUP BY d.dept_name;
+
+
+SELECT * FROM employee
+LEFT JOIN project
+ON employee.employee_id=project.employee_id;
+
+
+-- Leetcode 10175 Project Employees I
+SELECT p.project_id, ROUND(AVG(e.experience_years),2) FROM employee AS e
+LEFT JOIN project AS p
+ON e.employee_id=p.employee_id
+GROUP BY p.project_id;
