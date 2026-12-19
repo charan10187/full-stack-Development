@@ -29,3 +29,7 @@ ON e.employee_id=p.employee_id
 GROUP BY p.project_id;
 
 -- Leetcode 1251 Average Selling Price
+SELECT p.product_id, ROUND(SUM(p.price*U.units)/SUM(U.units),2) AS average_price FROM Prices AS p
+LEFT JOIN unitssold AS U
+ON p.product_id=U.product_id
+GROUP BY p.product_id;
