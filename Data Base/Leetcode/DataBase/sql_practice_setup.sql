@@ -219,3 +219,20 @@ INSERT INTO UnitsSold VALUES
 (1, '2019-03-01', 15),
 (2, '2019-02-10', 200),
 (2, '2019-03-22', 30);
+
+USE Leetcode;
+
+CREATE TABLE Users (
+  user_id   INT PRIMARY KEY,
+  user_name VARCHAR(50)
+);
+INSERT INTO Users VALUES (6, 'Alice'), (2, 'Bob'), (7, 'Alex');
+
+CREATE TABLE Register (
+  contest_id INT,
+  user_id    INT,
+  PRIMARY KEY (contest_id, user_id)
+);
+INSERT INTO Register VALUES
+(215, 6), (209, 2), (208, 2), (210, 6), (208, 6), (209, 7),
+(209, 6), (215, 7), (208, 7), (210, 2), (207, 2), (210, 7);
