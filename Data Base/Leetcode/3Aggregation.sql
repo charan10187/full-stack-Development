@@ -35,4 +35,12 @@ ON p.product_id=U.product_id
 GROUP BY p.product_id;
 
 
--- Leetcode 570 
+-- Leetcode 570 Managers with at Least 5 Direct Reports
+
+SELECT * FROM employees;
+
+SELECT e1.name FROM employees AS e1
+JOIN employees AS e2
+ON e1.id=e2.manager_id
+GROUP BY e1.id, e1.name
+HAVING COUNT(*)>=2; 
