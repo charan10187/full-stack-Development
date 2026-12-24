@@ -33,3 +33,6 @@ SELECT p.product_id, ROUND(SUM(p.price*U.units)/SUM(U.units),2) AS average_price
 LEFT JOIN unitssold AS U
 ON p.product_id=U.product_id
 GROUP BY p.product_id;
+
+
+-- Leetcode 570 
