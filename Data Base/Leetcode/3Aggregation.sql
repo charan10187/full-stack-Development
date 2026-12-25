@@ -44,3 +44,12 @@ JOIN employees AS e2
 ON e1.id=e2.manager_id
 GROUP BY e1.id, e1.name
 HAVING COUNT(*)>=2; 
+
+-- Leetcode 1633 Percentage of users Attend a Contest
+SELECT * FROM users;
+SELECT * FROM register;
+
+SELECT contest_id,ROUND(COUNT(user_id)*100/(SELECT COUNT(*) FROM users),2) AS precentage 
+FROM register
+GROUP BY contest_id
+ORDER BY precentage DESC, contest_id ASC;
