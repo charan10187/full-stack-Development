@@ -63,26 +63,26 @@
 
     byte → short → int → long → float → double
                 char → int
-    java
+
     int i = 100;
     long l = i;           // fine
     double d = i;         // 100.0
 
     Narrowing (manual): a bigger type goes into a smaller one. You must write the cast, and you accept the risk.
 
-    java
+
     double d = 9.99;
-    int i = (int) d;          // 9: the decimal part is cut, not rounded
+    int i = (int) d;          //  9: the decimal part is cut, not rounded
     int j = (int) -3.99;      // -3: cut toward zero
 
     int big = 130;
     byte b = (byte) big;      // -126: value wraps around
 
-    For rounding, use Math.round(9.99), which gives 10.
+    For rounding, use Math.round(9.99), which gives 10
 
     char and int are linked:
+    
 
-    java
     char c = 'A';
     int code = c;                // 65
     char next = (char) (c + 1);  // 'B'
@@ -93,7 +93,7 @@
 
     byte, short and char become int in any calculation.
     If one operand is long, float or double, the whole expression becomes that bigger type.
-    java
+
     byte a = 10, b = 20;
     byte c = a + b;              // error: a + b is an int
     byte c = (byte) (a + b);     // fine
@@ -105,10 +105,606 @@
 
     Special case: compound assignment casts for you:
 
-    java
     byte b = 10;
-    b += 5;       
+
+    b += 5;
     
-
 */
+public class JavaFile {
+    public static void main(String[] args) {
 
+        // System.out.println((byte) 200);
+        // System.out.println('A'+1);
+        // System.out.println((char) ('A'+1));
+        // System.out.println(5/2+5/2.0);
+        // System.out.println((int) 7.9+ (int) 2.9);
+        // System.out.println(Integer.MAX_VALUE+1);
+
+        // Print the minimum and maximum of byte, short, int and long using the constants (Byte.MIN_VALUE, Byte.MAX_VALUE and so on)
+
+        // System.out.println(Byte.MIN_VALUE);
+        // System.out.println(Byte.MAX_VALUE);
+        // System.out.println(Short.MIN_VALUE);
+        // System.out.println(Short.MAX_VALUE);
+        // System.out.println(Integer.MIN_VALUE);
+        // System.out.println(Integer.MAX_VALUE);
+        // System.out.println(Long.MIN_VALUE);
+        // System.out.println(Long.MAX_VALUE);
+
+        // double Celsius = 100;
+
+        // double Fahrenheit = Celsius * (9.0/5) + 32;
+
+        // System.out.println(Fahrenheit);
+
+        // char Letter = 'S';
+        // int code = Letter;
+        // System.out.println(code);
+        // int code1 = 97;
+        // char ch = (char) code1;
+        // System.out.println(ch);
+
+
+        System.out.println(-7 / 2);
+        System.out.println(-7 % 2);
+        System.out.println(5.5 % 2);
+        System.out.println(10 / 3 * 3);
+        System.out.println(~0);
+        System.out.println(-8 >> 1);
+        System.out.println(6 ^ 3);
+        System.out.println(1 << 4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+    
+} 
