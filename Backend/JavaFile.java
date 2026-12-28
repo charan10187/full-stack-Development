@@ -110,8 +110,10 @@
     b += 5;
     
 */
+import java.util.Scanner;
 public class JavaFile {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);        
 
         // System.out.println((byte) 200);
         // System.out.println('A'+1);
@@ -155,11 +157,54 @@ public class JavaFile {
         System.out.println(1 << 4);
 
 
+        //  1. Check whether a number is odd or even using only &.
+        int num = 5; 
+        if ((num & 1) == 0){
+            System.out.println("even");
+        }
+        else{
+            System.out.println("odd");
+        }
 
+        // 2. Check whether a number is a power of two.
+        
+        if (num > 0 && (num & (num - 1)) == 0){
+            System.out.println("it is a power of 2");
+        }
+        else{
+            System.out.println("it is not a power of 2");
+        }
 
+        // 3. Read a number and print the last digit, the tens digit and the number without its last digit, using % and /
 
+        long digit = sc.nextLong();
 
+        long lastDigit = digit % 10;
+        long tensDigit = (digit / 10) % 10;
+        long numberWithoutLastDigit = digit / 10;
 
+        System.out.println(lastDigit);
+        System.out.println(tensDigit);
+        System.out.println(numberWithoutLastDigit);
+
+        // 4. Count the 1 bits in a number, using a loop with n & 1 and n >> 1, not Integer.bitCount. Compare your result against Integer.bitCount to check it
+        int n = 13;
+        int orginal = n;
+        int count = 0;
+        while (n > 0){
+            if((n&1)!=0){
+                count++;
+            }
+        }
+
+        System.out.println(count+"  "+Integer.bitCount(orginal));
+
+        int[] nums = {7,3,5,3,5};
+        int result = 0;
+        for (int n2: nums) {
+            result ^= n2;
+        }
+        System.out.println(result);   // 4
 
 
 
