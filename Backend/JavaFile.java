@@ -110,10 +110,10 @@
     b += 5;
     
 */
-import java.util.Scanner;
-public class JavaFile {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);        
+// import java.util.Scanner;
+// public class JavaFile {
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);        
 
         // System.out.println((byte) 200);
         // System.out.println('A'+1);
@@ -147,609 +147,284 @@ public class JavaFile {
         // System.out.println(ch);
 
 
-        System.out.println(-7 / 2);
-        System.out.println(-7 % 2);
-        System.out.println(5.5 % 2);
-        System.out.println(10 / 3 * 3);
-        System.out.println(~0);
-        System.out.println(-8 >> 1);
-        System.out.println(6 ^ 3);
-        System.out.println(1 << 4);
+        // System.out.println(-7 / 2);
+        // System.out.println(-7 % 2);
+        // System.out.println(5.5 % 2);
+        // System.out.println(10 / 3 * 3);
+        // System.out.println(~0);
+        // System.out.println(-8 >> 1);
+        // System.out.println(6 ^ 3);
+        // System.out.println(1 << 4);
 
 
         //  1. Check whether a number is odd or even using only &.
-        int num = 5; 
-        if ((num & 1) == 0){
-            System.out.println("even");
+        // int num = 5; 
+        // if ((num & 1) == 0){
+        //     System.out.println("even");
+        // }
+        // else{
+        //     System.out.println("odd");
+        // }
+
+        // // 2. Check whether a number is a power of two.
+        
+        // if (num > 0 && (num & (num - 1)) == 0){
+        //     System.out.println("it is a power of 2");
+        // }
+        // else{
+        //     System.out.println("it is not a power of 2");
+        // }
+
+        // // 3. Read a number and print the last digit, the tens digit and the number without its last digit, using % and /
+
+        // long digit = sc.nextLong();
+
+        // long lastDigit = digit % 10;
+        // long tensDigit = (digit / 10) % 10;
+        // long numberWithoutLastDigit = digit / 10;
+
+        // System.out.println(lastDigit);
+        // System.out.println(tensDigit);
+        // System.out.println(numberWithoutLastDigit);
+
+        // // 4. Count the 1 bits in a number, using a loop with n & 1 and n >> 1, not Integer.bitCount. Compare your result against Integer.bitCount to check it
+        // int n = 13;
+        // int orginal = n;
+        // int count = 0;
+        // while (n >0){
+        //     if((n&1)!=0){
+        //         count++;
+        //     }
+        //     n >>= 1;
+        // }
+        
+        // System.out.println(count+"  "+Integer.bitCount(orginal));
+
+
+        // int[] nums = {7,3,5,3,5};
+        // int result = 0;
+        // for (int n2: nums) {
+        //     result ^= n2;
+        // }
+        // System.out.println(result);   // 7
+    // }
+
+// }
+
+
+// 1. Relational operators
+
+// They compare two values and give a boolean.
+
+// Operator	Meaning	Example	Result
+// ==	Equal to	5 == 5	true
+// !=	Not equal to	5 != 3	true
+// > <	Greater, less	5 > 3	true
+// >= <=	Greater or equal, less or equal	5 <= 5	true
+// java
+// boolean adult = age >= 18;
+// System.out.println('a' < 'b');   // true (compares character codes)
+// 2. Comparison traps
+
+// Strings: use .equals(), not ==.
+
+// java
+// String a = new String("hi");
+// String b = "hi";
+// System.out.println(a == b);        // false (different objects)
+// System.out.println(a.equals(b));   // true  (same text)
+
+// Two string literals like "hi" == "hi" can give true because Java reuses them. That's an accident of how Java stores literals, so never rely on it.
+
+// Decimals: don't use ==.
+
+// java
+// System.out.println(0.1 + 0.2 == 0.3);   // false
+// System.out.println(Math.abs((0.1 + 0.2) - 0.3) < 1e-9);   // true: check "close enough"
+
+// = vs ==:
+
+// java
+// if (x = 5) { }          // compile error for int, good
+// boolean flag = false;
+// if (flag = true) { }    // compiles! assigns true, then the condition is always true
+
+// Assignment = stores a value. Comparison == asks a question.
+
+// Relational operators don't chain. Python allows 1 < x < 10, but Java doesn't:
+
+// java
+// if (1 < x < 10) { }          // compile error
+// if (x > 1 && x < 10) { }     // correct
+// 3. Logical operators
+// Operator	Meaning	Python equivalent
+// &&	AND: both must be true	and
+// ||	OR: at least one is true	or
+// !	NOT: flips true and false	not
+
+// Short-circuit: Java stops evaluating as soon as the answer is known.
+
+// java
+// int x = 0;
+// if (x != 0 && 10 / x > 1) { }    // safe: left side is false, so right side never runs
+// if (x == 0 || 10 / x > 1) { }    // safe: left side is true, so right side never runs
+
+// This is why you can write a null check and a use of the object in the same condition:
+
+// java
+// if (name != null && name.length() > 3) { }
+
+// Precedence: ! first, then &&, then ||. So a || b && c means a || (b && c). Add parentheses to make your intent obvious.
+
+// 4. if, else if, else
+// java
+// if (marks >= 90) {
+//     System.out.println("A");
+// } else if (marks >= 75) {
+//     System.out.println("B");
+// } else {
+//     System.out.println("C or below");
+// }
+// The condition must be a boolean. Unlike Python, if (1) or if (name) doesn't compile.
+// Java checks conditions top to bottom and runs only the first match.
+// Always use braces, even for one line. These are the usual bugs without them:
+// java
+// if (x > 5)
+//     System.out.println("big");
+//     System.out.println("done");      // always runs: not part of the if
+
+// if (x > 5);                           // stray semicolon: the if body is empty
+// {
+//     System.out.println("big");        // always runs
+// }
+
+// Nested if and the dangling else: an else belongs to the nearest if.
+
+// java
+// int a = 5;
+// if (a > 3)
+//     if (a > 10)
+//         System.out.println("A");
+//     else
+//         System.out.println("B");      // belongs to the inner if → prints B
+
+// Braces remove all doubt.
+
+// Combining conditions beats deep nesting:
+
+// java
+// if (age >= 18 && hasId) { }          // instead of an if inside an if
+// 5. switch
+// java
+// int day = 3;
+// switch (day) {
+//     case 1:
+//         System.out.println("Mon");
+//         break;
+//     case 2:
+//         System.out.println("Tue");
+//         break;
+//     case 3:
+//         System.out.println("Wed");
+//         break;
+//     default:
+//         System.out.println("Other");
+// }
+
+// Fall-through: without break, execution continues into the next case.
+
+// java
+// switch (day) {
+//     case 6:
+//     case 7:
+//         System.out.println("Weekend");   // runs for 6 and for 7
+//         break;
+//     default:
+//         System.out.println("Weekday");
+// }
+
+// Sometimes it's useful (as above), but often it's a bug.
+
+// Modern form (Java 14+): the arrow style has no fall-through and no break, and it can return a value.
+
+// java
+// String type = switch (day) {
+//     case 6, 7 -> "Weekend";
+//     case 1, 2, 3, 4, 5 -> "Weekday";
+//     default -> "Invalid";
+// };
+
+// If a branch needs several lines, use a block and yield:
+
+// java
+// int score = switch (grade) {
+//     case 'A' -> 90;
+//     case 'B' -> {
+//         System.out.println("Good");
+//         yield 75;
+//     }
+//     default -> 0;
+// };
+
+// What can you switch on? int, char, byte, short, String and enum. Not long, float, double or boolean.
+
+// java
+// switch (command) {                    // String works
+//     case "start" -> System.out.println("Starting");
+//     case "stop"  -> System.out.println("Stopping");
+//     default      -> System.out.println("Unknown");
+// }
+
+// Rules: case values must be constants and can't repeat. A switch expression that returns a value must cover every possibility, so it needs a default.
+
+// if or switch? Use if for ranges and conditions (marks >= 75). Use switch for a fixed set of exact values (menu choices, days, commands).
+
+// Your turn
+
+// A. Predict on paper first, then run:
+
+// java
+// // 1
+// int a = 5;
+// if (a > 3)
+//     if (a > 10)
+//         System.out.println("A");
+//     else
+//         System.out.println("B");
+
+// // 2
+// System.out.println(5 > 3 == true);
+
+// // 3
+// int x = 0;
+// if (x != 0 && 10 / x > 1) System.out.println("yes");
+// else System.out.println("no");
+
+// // 4
+// String p = new String("hi");
+// String q = "hi";
+// System.out.println(p == q);
+// System.out.println(p.equals(q));
+
+// // 5
+// int d = 2;
+// switch (d) {
+//     case 1: System.out.print("one ");
+//     case 2: System.out.print("two ");
+//     case 3: System.out.print("three "); break;
+//     default: System.out.print("other ");
+// }
+
+
+public class JavaFile {
+
+    public static void main(String[] args){
+        int year = 2023;
+        if (year%4==0 && year%100!=0 || year%400==0){
+            System.out.println("yes");
         }
         else{
-            System.out.println("odd");
+            System.out.println("no");
         }
-
-        // 2. Check whether a number is a power of two.
-        
-        if (num > 0 && (num & (num - 1)) == 0){
-            System.out.println("it is a power of 2");
-        }
-        else{
-            System.out.println("it is not a power of 2");
-        }
-
-        // 3. Read a number and print the last digit, the tens digit and the number without its last digit, using % and /
-
-        long digit = sc.nextLong();
-
-        long lastDigit = digit % 10;
-        long tensDigit = (digit / 10) % 10;
-        long numberWithoutLastDigit = digit / 10;
-
-        System.out.println(lastDigit);
-        System.out.println(tensDigit);
-        System.out.println(numberWithoutLastDigit);
-
-        // 4. Count the 1 bits in a number, using a loop with n & 1 and n >> 1, not Integer.bitCount. Compare your result against Integer.bitCount to check it
-        int n = 13;
-        int orginal = n;
-        int count = 0;
-        while (n > 0){
-            if((n&1)!=0){
-                count++;
-            }
-        }
-
-        System.out.println(count+"  "+Integer.bitCount(orginal));
-
-        int[] nums = {7,3,5,3,5};
-        int result = 0;
-        for (int n2: nums) {
-            result ^= n2;
-        }
-        System.out.println(result);   // 4
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-       
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
-    
-} 
+}
