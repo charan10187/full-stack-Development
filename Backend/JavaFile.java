@@ -415,30 +415,70 @@
 //     default: System.out.print("other ");
 // }
 
+import java.util.Scanner;
 
 public class JavaFile {
 
     public static void main(String[] args){
-        int year = 2023;
-        if (year%4==0 && year%100!=0 || year%400==0){
-            System.out.println("yes");
-        }
-        else{
-            System.out.println("no");
-        }
+        // int year = 2023;
+        // if (year%4==0 && year%100!=0 || year%400==0){
+        //     System.out.println("yes");
+        // }
+        // else{
+        //     System.out.println("no");
+        // }
 
-        // Largest of 3 
-        int a=10;
-        int b=20;
-        int c=30;
-        if (a>b && a>c){
-            System.out.println("a");
+        // // Largest of 3 
+        // int a=10;
+        // int b=20;
+        // int c=30;
+        // if (a>b && a>c){
+        //     System.out.println("a");
+        // }
+        // else if (b>a && b>c){
+        //     System.out.println("b");
+        // }
+        // else {
+        //     System.out.println("c");
+        // }
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter value 1: ");
+        int val1 = sc.nextInt();
+        System.out.println("Enter value 2: ");
+        int val2 = sc.nextInt();
+        System.out.println(" 1. add 2.Sub 3. Mul 4.Div ");
+        System.out.println("Enter option :  ");
+        int val3 = sc.nextInt();
+
+        switch (val3) {
+            case 1:
+                System.out.println("Addition :"+(val1+val2));
+                break;
+            case 2:
+                System.out.println("Subtraction :"+(val1 - val2));
+                
+                break;
+            case 3:
+                System.out.println("multiplication:"+(val1*val2));
+                
+                break;
+            case 4:
+                if (val1!=0 && val2!=0){
+                    
+                    System.out.println("Addition :"+val1+val2);
+                }
+                else{
+                    System.out.println("Zero Value error");
+                }
+                
+                break;
+        
+            default:
+
+                break;
         }
-        else if (b>a && b>c){
-            System.out.println("b");
-        }
-        else {
-            System.out.println("c");
-        }
+        
     }
 }
