@@ -53,3 +53,5 @@ SELECT contest_id,ROUND(COUNT(user_id)*100/(SELECT COUNT(*) FROM users),2) AS pr
 FROM register
 GROUP BY contest_id
 ORDER BY precentage DESC, contest_id ASC;
+
+-- LeetCode 176, Second Highest Salary
