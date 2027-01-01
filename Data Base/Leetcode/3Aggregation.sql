@@ -55,3 +55,6 @@ GROUP BY contest_id
 ORDER BY precentage DESC, contest_id ASC;
 
 -- LeetCode 176, Second Highest Salary
+SELECT MAX(salary) AS SecondHighestSalary
+FROM Employees
+WHERE salary < (SELECT MAX(salary) FROM Employees);
